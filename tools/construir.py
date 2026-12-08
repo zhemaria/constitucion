@@ -21,7 +21,11 @@ def nombre(lang, clave):
     return (es if lang == "es" else en)[clave]
 
 
-def pagina(lang, titulo, cuerpo, libro, otra_url, migas, clase="libro-illinois", nivel="../../"):
+CLASE = ["libro-illinois"]
+
+
+def pagina(lang, titulo, cuerpo, libro, otra_url, migas, clase=None, nivel="../../"):
+    clase = CLASE[0] if clase is None else clase
     otro = "en" if lang == "es" else "es"
     return f"""<!DOCTYPE html>
 <!-- {AUTOR} · Licencia CC BY-NC-SA 4.0 · {LIC} -->
@@ -72,14 +76,13 @@ def mezcla_fija(preguntas, semilla):
 
 
 # ---------------------------------------------------------------- Libro de Illinois
-def libro_illinois(lang):
+def libro(lang, config):
     base.LANG = lang
-    import importlib, illinois_a, illinois_b
-    importlib.reload(illinois_a); importlib.reload(illinois_b)
-    caps = [illinois_a.cap1(), illinois_a.cap2(), illinois_a.cap3(), illinois_a.cap4(), illinois_a.cap5(),
-            illinois_b.cap6(), illinois_b.cap7(), illinois_b.cap8(), illinois_b.cap9(), illinois_b.cap10()]
-    LIBRO = T("The Illinois Constitution", "La Constitución de Illinois")
-    carpeta = f"illinois/{lang}/"
+    cfg = config()
+    CLASE[0] = cfg["clase"]
+    caps = cfg["caps"]()
+    LIBRO = cfg["titulo"]
+    carpeta = f"{cfg['carpeta']}/{lang}/"
     otro = "en" if lang == "es" else "es"
 
     def url_otro(clave, n=None):
@@ -101,16 +104,16 @@ def libro_illinois(lang):
               f'<li><a href="{nombre(lang, "fuentes")}"><span class="n">§</span><span><span class="t">{T("Sources and credits", "Fuentes y créditos")}</span><span class="d">{T("Where to read the official text and the data used in the book.", "Dónde leer el texto oficial y los datos que usa el libro.")}</span></span></a></li>')
     portada = f"""
 <section class="cabecera" aria-labelledby="t-libro">
-  <div class="num" aria-hidden="true">IL</div>
-  <div><p class="tipo">{T("Book 2 of 3", "Libro 2 de 3")}</p><h1 id="t-libro">{LIBRO}</h1>
-  <p>{T("How the state of Illinois governs itself: its history, its four constitutions, the rights it protects, and the three branches of its government.", "Cómo se gobierna el estado de Illinois: su historia, sus cuatro constituciones, los derechos que protege y los tres poderes de su gobierno.")}</p></div>
+  <div class="num" aria-hidden="true">{cfg["sigla"]}</div>
+  <div><p class="tipo">{cfg["tipo"]}</p><h1 id="t-libro">{LIBRO}</h1>
+  <p>{cfg["intro"]}</p></div>
 </section>
-{fig_portada()}
+{cfg["figura"]}
 {caja("", T("How to use this book", "Cómo usar este libro"), ul([
     T("Read the chapters in order. Each one ends with a short summary and a check.", "Lea los capítulos en orden. Cada uno termina con un resumen breve y una comprobación."),
     T("In the checks, if you make a mistake you get a hint and another try; if you miss again, you see the explanation.", "En las comprobaciones, si se equivoca recibe una pista y otra oportunidad; si vuelve a fallar, ve la explicación."),
     T("Use the <strong>Listen</strong> button to hear any section read aloud, and <strong>A+</strong> for larger text.", "Use el botón <strong>Escuchar</strong> para oír cualquier sección en voz alta, y <strong>A+</strong> para agrandar la letra."),
-    T("Finish with the final test. If you are getting your high school diploma in Illinois, read Chapter 10: it explains the Constitution requirement.", "Termine con el examen final. Si está sacando su diploma de secundaria en Illinois, lea el capítulo 10: explica el requisito de la Constitución.")]))}
+    cfg["ultimo_consejo"]]))}
 <h2>{T("Contents", "Contenido")}</h2>
 <ol class="indice-libro">{items}{extras}</ol>
 """
@@ -156,7 +159,7 @@ def libro_illinois(lang):
     examen = f"""
 <section class="cabecera" aria-labelledby="t-ex"><div class="num" aria-hidden="true">✓</div>
 <div><p class="tipo">{LIBRO}</p><h1 id="t-ex">{T("Final test", "Examen final")}</h1>
-<p>{T("25 questions chosen at random from the ten chapters, at least two from each one. Answer them all, then press “Check my test.” You will see your result by chapter and a link to review what you missed.", "25 preguntas elegidas al azar de los diez capítulos, al menos dos de cada uno. Respóndalas todas y pulse «Corregir el examen». Verá su resultado por capítulo y un enlace para repasar lo que falló.")}</p></div></section>
+<p>{T(f"25 questions chosen at random from the {len(caps)} chapters, at least two from each one. Answer them all, then press “Check my test.” You will see your result by chapter and a link to review what you missed.", f"25 preguntas elegidas al azar de los {len(caps)} capítulos, al menos dos de cada uno. Respóndalas todas y pulse «Corregir el examen». Verá su resultado por capítulo y un enlace para repasar lo que falló.")}</p></div></section>
 <section class="compruebe" id="examen" data-n="25" aria-labelledby="h-ex2"><h2 id="h-ex2">{T("Questions", "Preguntas")}</h2>
 <p id="cuenta" class="marcador" aria-live="polite"></p>
 <div class="preguntas"></div>
@@ -166,14 +169,12 @@ def libro_illinois(lang):
 <section class="seccion" id="resultado" hidden aria-live="polite"></section>
 <script type="application/json" id="banco">{json_seguro(banco)}</script>
 <script type="application/json" id="capitulos">{json_seguro(mapa_caps)}</script>
-<nav class="navcap"><a href="{nombre(lang, "cap").format(10)}"><span>← {T("Previous", "Anterior")}</span>10. {caps[9]["titulo"]}</a><a class="sig" href="{nombre(lang, "glosario")}"><span>{T("Next", "Siguiente")} →</span>{T("Glossary", "Glosario")}</a></nav>"""
+<nav class="navcap"><a href="{nombre(lang, "cap").format(len(caps))}"><span>← {T("Previous", "Anterior")}</span>{len(caps)}. {caps[-1]["titulo"]}</a><a class="sig" href="{nombre(lang, "glosario")}"><span>{T("Next", "Siguiente")} →</span>{T("Glossary", "Glosario")}</a></nav>"""
     escribir(carpeta + nombre(lang, "examen"), pagina(lang, T("Final test", "Examen final"), examen, LIBRO, url_otro("examen"),
                                                      migas((LIBRO, nombre(lang, "portada")), (T("Final test", "Examen final"), None))))
 
     # ---- Glosario
-    import glosario_il
-    importlib.reload(glosario_il)
-    terminos = sorted(glosario_il.terminos(), key=lambda x: x[0].lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u"))
+    terminos = sorted(cfg["glosario"](), key=lambda x: x[0].lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u"))
     filas = "".join(f'<dt id="g-{i}">{t}</dt><dd>{d}</dd>' for i, (t, d) in enumerate(terminos))
     glos = f"""
 <section class="cabecera" aria-labelledby="t-gl"><div class="num" aria-hidden="true">A–Z</div>
@@ -183,7 +184,16 @@ def libro_illinois(lang):
                                                        migas((LIBRO, nombre(lang, "portada")), (T("Glossary", "Glosario"), None))))
 
     # ---- Fuentes
-    fuentes = f"""
+    fuentes = cfg["fuentes"]()
+    escribir(carpeta + nombre(lang, "fuentes"), pagina(lang, T("Sources and credits", "Fuentes y créditos"), fuentes, LIBRO, url_otro("fuentes"),
+                                                      migas((LIBRO, nombre(lang, "portada")), (T("Sources", "Fuentes"), None))))
+    return len(banco)
+
+
+# ---------------------------------------------------------------- Configuración de cada libro
+def fuentes_illinois():
+    LIBRO = T("The Illinois Constitution", "La Constitución de Illinois")
+    return f"""
 <section class="cabecera" aria-labelledby="t-fu"><div class="num" aria-hidden="true">§</div>
 <div><p class="tipo">{LIBRO}</p><h1 id="t-fu">{T("Sources and credits", "Fuentes y créditos")}</h1></div></section>
 <section class="seccion" id="texto" aria-labelledby="h-fu1"><h2 id="h-fu1">{T("The official text", "El texto oficial")}</h2>
@@ -202,9 +212,38 @@ def libro_illinois(lang):
 {p(T("This book updates and expands the Illinois unit of the author’s interactive book <em>Constitución de EE. UU.: breve visión histórica</em> (2022). It is the second of three books: the U.S. Constitution, the Illinois Constitution, and the flag.", "Este libro actualiza y amplía la unidad de Illinois del libro interactivo del autor <em>Constitución de EE. UU.: breve visión histórica</em> (2022). Es el segundo de tres libros: la Constitución de los EE. UU., la Constitución de Illinois y la bandera."),
    T("Author: " + AUTOR + ". The author used Claude, the AI from Anthropic, as a work tool to draft, program, and check the materials, and he reviews every page.", "Autor: " + AUTOR + ". El autor usó Claude, la inteligencia artificial de Anthropic, como herramienta de trabajo para redactar, programar y verificar los materiales, y revisa cada página."),
    T("Photographs: the original 2022 book and Wikimedia Commons (public domain or free licenses).", "Fotografías: libro original de 2022 y Wikimedia Commons (dominio público o licencias libres)."))}</section>"""
-    escribir(carpeta + nombre(lang, "fuentes"), pagina(lang, T("Sources and credits", "Fuentes y créditos"), fuentes, LIBRO, url_otro("fuentes"),
-                                                      migas((LIBRO, nombre(lang, "portada")), (T("Sources", "Fuentes"), None))))
-    return len(banco)
+
+
+def cfg_illinois():
+    import importlib, illinois_a, illinois_b, glosario_il
+    for m in (illinois_a, illinois_b, glosario_il):
+        importlib.reload(m)
+    return dict(
+        clase="libro-illinois", carpeta="illinois", sigla="IL",
+        titulo=T("The Illinois Constitution", "La Constitución de Illinois"),
+        tipo=T("Book 2 of 3", "Libro 2 de 3"),
+        intro=T("How the state of Illinois governs itself: its history, its four constitutions, the rights it protects, and the three branches of its government.", "Cómo se gobierna el estado de Illinois: su historia, sus cuatro constituciones, los derechos que protege y los tres poderes de su gobierno."),
+        figura=fig_portada(),
+        ultimo_consejo=T("Finish with the final test. If you are getting your high school diploma in Illinois, read Chapter 10: it explains the Constitution requirement.", "Termine con el examen final. Si está sacando su diploma de secundaria en Illinois, lea el capítulo 10: explica el requisito de la Constitución."),
+        caps=lambda: [illinois_a.cap1(), illinois_a.cap2(), illinois_a.cap3(), illinois_a.cap4(), illinois_a.cap5(),
+                      illinois_b.cap6(), illinois_b.cap7(), illinois_b.cap8(), illinois_b.cap9(), illinois_b.cap10()],
+        glosario=glosario_il.terminos, fuentes=fuentes_illinois)
+
+
+def cfg_eeuu():
+    import importlib, eeuu_a, eeuu_b, eeuu_c, glosario_us
+    for m in (eeuu_a, eeuu_b, eeuu_c, glosario_us):
+        importlib.reload(m)
+    return dict(
+        clase="libro-eeuu", carpeta="eeuu", sigla="US",
+        titulo=T("The U.S. Constitution", "La Constitución de los EE. UU."),
+        tipo=T("Book 1 of 3", "Libro 1 de 3"),
+        intro=T("How the United States came to be and how it governs itself: from the world of the 15th century to the colonies, independence, the Constitution of 1787, and its 27 amendments.", "Cómo nacieron los Estados Unidos y cómo se gobiernan: del mundo del siglo XV a las colonias, la independencia, la Constitución de 1787 y sus 27 enmiendas."),
+        figura=eeuu_a.fig_portada(),
+        ultimo_consejo=T("Finish with the final test. Chapters 8 to 11 are the core of the GED® Social Studies civics questions.", "Termine con el examen final. Los capítulos 8 a 11 son el centro de las preguntas de educación cívica del examen de Estudios Sociales del GED®."),
+        caps=lambda: [eeuu_a.cap1(), eeuu_a.cap2(), eeuu_a.cap3(), eeuu_a.cap4(), eeuu_b.cap5(), eeuu_b.cap6(), eeuu_b.cap7(),
+                      eeuu_c.cap8(), eeuu_c.cap9(), eeuu_c.cap10(), eeuu_c.cap11()],
+        glosario=glosario_us.terminos, fuentes=eeuu_c.fuentes)
 
 
 def fig_portada():
@@ -218,7 +257,7 @@ def biblioteca(lang):
     pre = "" if lang == "en" else "../"
     libros = [
         ("eeuu", "🏛️", "#1f3a5f", T("The U.S. Constitution", "La Constitución de los EE. UU."),
-         T("From the world of the 15th century to the 27 amendments: the colonies, independence, the Constitution, and the Bill of Rights.", "Del mundo del siglo XV a las 27 enmiendas: las colonias, la independencia, la Constitución y la Carta de Derechos."), None),
+         T("From the world of the 15th century to the 27 amendments: the colonies, independence, the Constitution, and the Bill of Rights.", "Del mundo del siglo XV a las 27 enmiendas: las colonias, la independencia, la Constitución y la Carta de Derechos."), f"{pre}eeuu/{lang}/index.html"),
         ("illinois", "⭐", "#1d4e89", T("The Illinois Constitution", "La Constitución de Illinois"),
          T("The history of the state, its four constitutions, the rights it protects, and its three branches of government.", "La historia del estado, sus cuatro constituciones, los derechos que protege y sus tres poderes."), f"{pre}illinois/{lang}/index.html"),
         ("bandera", "🇺🇸", "#9e2a2f", T("The Flag", "La bandera"),
@@ -248,6 +287,7 @@ def biblioteca(lang):
 
 if __name__ == "__main__":
     for L in ("es", "en"):
-        n = libro_illinois(L)
+        n1 = libro(L, cfg_eeuu)
+        n = libro(L, cfg_illinois)
         biblioteca(L)
-        print(L, "preguntas en el banco:", n)
+        print(L, "preguntas en el banco: EE. UU.", n1, "· Illinois", n)
