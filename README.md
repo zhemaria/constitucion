@@ -7,7 +7,7 @@ Autor: José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College
 Actualiza y amplía el libro interactivo *Constitución de EE. UU.: breve visión histórica* (2022), dividido en tres libros.
 
 ## Estado
-- **Libro 1 · La Constitución de los EE. UU.**: completo (11 capítulos, examen final de 25 preguntas, glosario y fuentes), en `eeuu/es/` y `eeuu/en/`. Faltan los tres videos animados del capítulo 3 (iroqueses, aztecas, incas).
+- **Libro 1 · La Constitución de los EE. UU.**: completo (11 capítulos, examen final de 25 preguntas, glosario y fuentes), en `eeuu/es/` y `eeuu/en/`. El capítulo 3 incluye los tres videos animados (iroqueses, aztecas, incas), alojados en YouTube y cargados solo al pulsar (youtube-nocookie.com).
 - **Libro 2 · La Constitución de Illinois**: completo (10 capítulos, examen final de 25 preguntas, glosario y fuentes), en `illinois/es/` y `illinois/en/`.
 - Libro 3 · La bandera: pendiente.
 

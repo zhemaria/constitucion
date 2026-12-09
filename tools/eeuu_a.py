@@ -7,9 +7,20 @@ def fig_portada():
                T("“We the People”: the first three words of the Constitution of 1787.", "«We the People» («Nosotros, el pueblo»): las tres primeras palabras de la Constitución de 1787."))
 
 
-def video(tema_en, tema_es):
-    return caja("dato", T("🎬 Animated video in preparation", "🎬 Video animado en preparación"),
-                p(T(f"A short animated video with scenes of {tema_en} will be added here.", f"Aquí se añadirá un video animado breve con escenas de {tema_es}.")))
+def video(tema_en, tema_es, id_en, id_es, dur_en, dur_es):
+    """Video de YouTube con fachada: solo se carga (desde youtube-nocookie.com) cuando el lector pulsa."""
+    vid, tema, dur = T(id_en, id_es), T(tema_en, tema_es), T(dur_en, dur_es)
+    titulo = T(f"Animated video: {tema}", f"Video animado: {tema}")
+    return (f'<figure class="video">'
+            f'<button type="button" class="video-play" data-yt="{vid}" data-titulo="{titulo}" '
+            f'aria-label="{T("Play the video", "Reproducir el video")}: {tema} ({dur})">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
+            f'<span class="video-icono" aria-hidden="true">▶</span></button>'
+            f'<figcaption>🎬 <strong>{titulo}</strong> · {dur}. '
+            + T("The video loads from YouTube when you press play. ", "El video se carga desde YouTube al pulsar. ")
+            + f"<a href='https://youtu.be/{vid}' target='_blank' rel='noopener noreferrer'>"
+            + T("Watch it on YouTube", "Verlo en YouTube")
+            + f" <span class='sr-only'>{T('(opens in a new tab)', '(se abre en una pestaña nueva)')}</span></a></figcaption></figure>")
 
 
 # ---------------------------------------------------------------- Capítulo 1
@@ -216,7 +227,7 @@ def cap3():
              caja("dato", T("An influence recognized by Congress", "Una influencia reconocida por el Congreso"),
                   p(T("Benjamin Franklin knew the Iroquois Confederacy well and mentioned it in 1754 when he proposed uniting the colonies (the Albany Plan). In 1776 an Iroquois delegation visited the Continental Congress in Philadelphia. In 1988, the U.S. Congress approved a resolution acknowledging the influence of the Iroquois Confederacy on the Constitution. Historians still debate how great that influence was.",
                       "Benjamín Franklin conocía bien la Confederación Iroquesa y la mencionó en 1754 cuando propuso unir a las colonias (el Plan de Albany). En 1776, una delegación iroquesa visitó el Congreso Continental en Filadelfia. En 1988, el Congreso de los EE. UU. aprobó una resolución que reconoce la influencia de la Confederación Iroquesa en la Constitución. Los historiadores siguen discutiendo cuán grande fue esa influencia."))) +
-             video("the Iroquois Confederacy", "la Confederación Iroquesa")),
+             video("the Iroquois Confederacy", "la Confederación Iroquesa", "oeTiUXN8P8U", "lAJwVlJTGtM", "1 min 33 s", "1 min 39 s")),
             ("aztecas", T("The Aztec Empire", "El Imperio azteca"),
              p(T("The Aztecs, who called themselves <strong>Mexica</strong>, arrived in the Valley of Mexico and in <strong>1325</strong> founded their capital, <strong>Tenochtitlan</strong>, on an island in Lake Texcoco. According to legend, they built it where they saw an eagle perched on a cactus, the image that today appears on the flag of Mexico.",
                    "Los aztecas, que se llamaban a sí mismos <strong>mexicas</strong>, llegaron al valle de México y en <strong>1325</strong> fundaron su capital, <strong>Tenochtitlan</strong>, en una isla del lago de Texcoco. Según la leyenda, la construyeron donde vieron un águila posada sobre un nopal, la imagen que hoy aparece en la bandera de México."),
@@ -231,7 +242,7 @@ def cap3():
              caja("dato", T("Words that came from Nahuatl", "Palabras que vienen del náhuatl"),
                   p(T("The language of the Aztecs, Nahuatl, is still spoken by more than a million people in Mexico. English and Spanish took many words from it: <em>chocolate, tomato, avocado, chili, coyote</em>.",
                       "La lengua de los aztecas, el náhuatl, todavía la hablan más de un millón de personas en México. El español y el inglés tomaron de ella muchas palabras: <em>chocolate, tomate, aguacate, chile, coyote</em>."))) +
-             video("the Aztecs", "los aztecas")),
+             video("the Aztecs", "los aztecas", "NPa1DaO-XKE", "tghTM5QCEYk", "1 min 36 s", "1 min 45 s")),
             ("incas", T("The Inca Empire", "El Imperio inca"),
              p(T("The Incas lived in the region of <strong>Cusco</strong>, in the Andes of today’s Peru, from the 13th century. Under the ninth Inca, <strong>Pachacuti</strong> (ruled 1438–1471), they began to conquer the neighboring peoples. In less than a hundred years they built the largest empire of the Americas, stretching more than 2,500 miles from today’s Ecuador and southern Colombia to Chile and Argentina.",
                    "Los incas vivían en la región del <strong>Cuzco</strong>, en los Andes del actual Perú, desde el siglo XIII. Con el noveno inca, <strong>Pachacútec</strong> (gobernó de 1438 a 1471), comenzaron a conquistar a los pueblos vecinos. En menos de cien años construyeron el imperio más grande de América, que se extendía más de 4,000 kilómetros desde los actuales Ecuador y sur de Colombia hasta Chile y Argentina."),
@@ -247,7 +258,7 @@ def cap3():
                  T("Machu Picchu, built around 1450 at about 7,970 feet (2,430 m) above sea level. It is a UNESCO World Heritage Site. Photo: Pedro Szekely, Creative Commons license.", "Machu Picchu, construida hacia 1450 a unos 2,430 metros sobre el nivel del mar. Es Patrimonio de la Humanidad de la UNESCO. Foto: Pedro Szekely, licencia Creative Commons.")) +
              p(T("In 1532 the Spaniard <strong>Francisco Pizarro</strong> captured the Inca Atahualpa in Cajamarca. The empire was weakened by a civil war between two brothers, Atahualpa and Huáscar, and by smallpox, which had arrived before the Spaniards. Quechua, the language of the Incas, is spoken today by millions of people in the Andes.",
                  "En 1532, el español <strong>Francisco Pizarro</strong> capturó al inca Atahualpa en Cajamarca. El imperio estaba debilitado por una guerra civil entre dos hermanos, Atahualpa y Huáscar, y por la viruela, que había llegado antes que los españoles. El quechua, la lengua de los incas, lo hablan hoy millones de personas en los Andes.")) +
-             video("the Incas", "los incas")),
+             video("the Incas", "los incas", "7d1c4Hee97Q", "qhGQT_WLgeQ", "1 min 26 s", "1 min 30 s")),
             ("intercambio", T("The meeting of two worlds", "El encuentro de dos mundos"),
              p(T("After 1492, plants, animals, people, and diseases crossed the Atlantic in both directions. Historians call this the <strong>Columbian Exchange</strong>. It changed what the whole world eats.",
                    "Después de 1492, plantas, animales, personas y enfermedades cruzaron el Atlántico en las dos direcciones. Los historiadores lo llaman el <strong>intercambio colombino</strong>. Cambió lo que come el mundo entero.")) +

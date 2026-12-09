@@ -200,3 +200,22 @@
     nuevo();
   }
 })();
+
+/* ---------- Videos: fachada de YouTube (el reproductor solo se carga al pulsar) ---------- */
+(function () {
+  "use strict";
+  var botones = document.querySelectorAll(".video-play[data-yt]");
+  for (var i = 0; i < botones.length; i++) {
+    botones[i].addEventListener("click", function () {
+      var id = this.getAttribute("data-yt");
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      f.title = this.getAttribute("data-titulo") || "YouTube";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      this.parentNode.replaceChild(f, this);
+      f.focus();
+    });
+  }
+})();

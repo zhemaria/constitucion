@@ -170,3 +170,13 @@ body.hc .caja,body.hc .recuerda{border:2px solid #000}
 .enmienda h3 span{font-weight:600;color:inherit}
 .enmienda .fecha{margin:2px 0 6px;font-size:.9em;color:var(--muted)}
 body.hc .enmienda{border:2px solid #000;background:#fff}
+/* Videos (fachada de YouTube) */
+figure.video{background:#000}
+.video-play{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}
+.video-play img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
+.video-icono{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:38px;line-height:84px;text-align:center;padding-left:6px;box-sizing:border-box}
+.video-play:hover .video-icono,.video-play:focus-visible .video-icono{background:var(--c-d)}
+.video-play:focus-visible{outline:4px solid var(--acento);outline-offset:-4px}
+figure.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+figure.video figcaption{background:#fff}
+@media print{.video-play{display:none}}
