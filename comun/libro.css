@@ -180,3 +180,6 @@ figure.video{background:#000}
 figure.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 figure.video figcaption{background:#fff}
 @media print{.video-play{display:none}}
+/* Diagramas SVG (Libro 3) */
+figure.diagrama svg{display:block;width:100%;height:auto;background:#fff}
+.portada-bandera{max-width:560px;margin-left:auto;margin-right:auto}

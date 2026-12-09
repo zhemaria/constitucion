@@ -9,7 +9,7 @@ Actualiza y amplía el libro interactivo *Constitución de EE. UU.: breve visió
 ## Estado
 - **Libro 1 · La Constitución de los EE. UU.**: completo (11 capítulos, examen final de 25 preguntas, glosario y fuentes), en `eeuu/es/` y `eeuu/en/`. El capítulo 3 incluye los tres videos animados (iroqueses, aztecas, incas), alojados en YouTube y cargados solo al pulsar (youtube-nocookie.com).
 - **Libro 2 · La Constitución de Illinois**: completo (10 capítulos, examen final de 25 preguntas, glosario y fuentes), en `illinois/es/` y `illinois/en/`.
-- Libro 3 · La bandera: pendiente.
+- **Libro 3 · La bandera**: 7 capítulos, examen final de 25 preguntas, glosario y fuentes, en `bandera/es/` y `bandera/en/`. Los diagramas (partes, evolución, media asta, posiciones, tribuna, doblado) son SVG exactos generados por `tools/bandera_svg.py`. Las escenas ilustradas (`comun/img/escena-*.webp`) se insertan solas cuando el archivo existe.
 
 ## Estructura
 - `index.html` (inglés) y `es/index.html` (español): la biblioteca con los tres libros. La portada en inglés abre la versión en español si el navegador está en español.
@@ -19,6 +19,7 @@ Actualiza y amplía el libro interactivo *Constitución de EE. UU.: breve visió
   - `base.py`: piezas comunes (cajas, tablas, figuras, citas, preguntas).
   - Libro 1: `eeuu_a.py` (capítulos 1–4), `eeuu_b.py` (5–7), `eeuu_c.py` (8–11 y fuentes) y `glosario_us.py`.
   - Libro 2: `illinois_a.py` (capítulos 1–5), `illinois_b.py` (capítulos 6–10) y `glosario_il.py`.
+  - Libro 3: `bandera_svg.py` (diagramas), `bandera_a.py` (capítulos 1–4), `bandera_b.py` (capítulos 5–7 y fuentes) y `glosario_ba.py`.
   - `construir.py`: genera todas las páginas. Se corre desde la raíz: `python3 tools/construir.py`.
 
 ## Convenciones

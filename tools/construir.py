@@ -246,6 +246,21 @@ def cfg_eeuu():
         glosario=glosario_us.terminos, fuentes=eeuu_c.fuentes)
 
 
+def cfg_bandera():
+    import importlib, bandera_svg, bandera_a, bandera_b, glosario_ba
+    for m in (bandera_svg, bandera_a, bandera_b, glosario_ba):
+        importlib.reload(m)
+    return dict(
+        clase="libro-bandera", carpeta="bandera", sigla="🇺🇸",
+        titulo=T("The Flag", "La bandera"),
+        tipo=T("Book 3 of 3", "Libro 3 de 3"),
+        intro=T("The story of the flag, its symbols, the national anthem, the Pledge of Allegiance, the rules of the Flag Code, and the great question of Texas v. Johnson: when is burning a flag a protest protected by the First Amendment, and when can it be punished?", "La historia de la bandera, sus símbolos, el himno nacional, el Juramento de Lealtad, las reglas del Código de la Bandera y la gran pregunta de Texas contra Johnson: ¿cuándo quemar una bandera es una protesta protegida por la Primera Enmienda y cuándo se puede castigar?"),
+        figura=bandera_a.fig_portada(),
+        ultimo_consejo=T("Finish with the final test. Chapters 6 and 7 explain, step by step, the difference between protest and crime.", "Termine con el examen final. Los capítulos 6 y 7 explican, paso a paso, la diferencia entre protesta y delito."),
+        caps=lambda: [bandera_a.cap1(), bandera_a.cap2(), bandera_a.cap3(), bandera_a.cap4(), bandera_b.cap5(), bandera_b.cap6(), bandera_b.cap7()],
+        glosario=glosario_ba.terminos, fuentes=bandera_b.fuentes)
+
+
 def fig_portada():
     return base.fig("capitolio-springfield.webp", T("The Illinois State Capitol in Springfield under a blue sky.", "El Capitolio del estado de Illinois en Springfield bajo un cielo azul."),
                     T("The State Capitol, Springfield.", "El Capitolio del estado, Springfield."))
@@ -261,7 +276,7 @@ def biblioteca(lang):
         ("illinois", "⭐", "#1d4e89", T("The Illinois Constitution", "La Constitución de Illinois"),
          T("The history of the state, its four constitutions, the rights it protects, and its three branches of government.", "La historia del estado, sus cuatro constituciones, los derechos que protege y sus tres poderes."), f"{pre}illinois/{lang}/index.html"),
         ("bandera", "🇺🇸", "#9e2a2f", T("The Flag", "La bandera"),
-         T("History, symbols, the rules of the Flag Code, the Pledge, and Texas v. Johnson.", "Historia, simbología, las reglas del Código de la Bandera, el Juramento y el caso Texas contra Johnson."), None)]
+         T("History, symbols, the rules of the Flag Code, the Pledge, and Texas v. Johnson.", "Historia, simbología, las reglas del Código de la Bandera, el Juramento y el caso Texas contra Johnson."), f"{pre}bandera/{lang}/index.html")]
     tarjetas = ""
     for k, ico, col, tit, d, url in libros:
         estado = (f'<span class="estado" style="background:#e6f4ec;color:#1c6b3f">{T("Available", "Disponible")}</span>' if url
@@ -289,5 +304,6 @@ if __name__ == "__main__":
     for L in ("es", "en"):
         n1 = libro(L, cfg_eeuu)
         n = libro(L, cfg_illinois)
+        n3 = libro(L, cfg_bandera)
         biblioteca(L)
-        print(L, "preguntas en el banco: EE. UU.", n1, "· Illinois", n)
+        print(L, "preguntas en el banco: EE. UU.", n1, "· Illinois", n, "· Bandera", n3)
